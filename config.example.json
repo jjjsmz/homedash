@@ -1,0 +1,17 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "location": {
+    "name": "東京",
+    "latitude": 35.6812,
+    "longitude": 139.7671,
+    "jma": {
+      "office": "130000",
+      "area": "130010"
+    }
+  },
+  "hue": {
+    "bridgeIp": "",
+    "appKey": ""
+  }
+}

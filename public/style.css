@@ -1,0 +1,264 @@
+/*
+ * レイアウトと部品の形。数値・色は theme.css の変数だけを使う。
+ *
+ * 決まり
+ *  - 文字: 見出し --fs-xl/--fs-l（600）、本文・値 --fs-m、ラベル・表 --fs-s、補足 --fs-xs
+ *  - 文字色: 値は --text、ラベルは --text-muted、補足・目盛りは --text-faint
+ *  - 枠: 線は --line の 1px、角丸は --radius。表・24 時間・照明カード・ボタンすべて同じ
+ *  - 色: 選択中は --accent、雨は --rain、太陽は --sun / --twilight。それ以外に色は使わない
+ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-m);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.muted { color: var(--text-muted); }
+[hidden] { display: none !important; }
+
+/* ---------- ページ ---------- */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--sp-12) var(--sp-12) var(--sp-16);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-12) var(--sp-16);
+  align-items: start;
+}
+h2 {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-heading);
+  line-height: 1.3;
+}
+h3 {
+  margin: var(--sp-8) 0 var(--sp-3);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-heading);
+  line-height: 1.3;
+}
+.h-aside { font-size: var(--fs-s); font-weight: 400; color: var(--text-muted); }
+.badge {
+  padding: 0 var(--sp-1);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+.empty { color: var(--text-muted); font-size: var(--fs-s); }
+.empty code { font-family: var(--font-mono); color: var(--code); }
+
+/* 枠のある箱（表・24 時間・照明カード）に共通 */
+.table, .hourly, .light-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- 時計 ---------- */
+.clock { grid-column: 1 / -1; text-align: center; }
+/* 時:分を中央に置き、秒はその右に添える（秒の分だけ左にずれないように） */
+.clock-time {
+  position: relative; display: inline-block;
+  font-size: var(--fs-clock);
+  font-weight: var(--fw-clock);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.clock-sec {
+  position: absolute; left: 100%; bottom: 0.1em; margin-left: 0.25em;
+  font-size: 0.28em; font-weight: var(--fw-value); letter-spacing: 0;
+  color: var(--text-faint);
+}
+.clock-date { margin-top: var(--sp-2); font-size: var(--fs-date); color: var(--text-muted); }
+
+/* ---------- 天気: いま ---------- */
+.now { display: flex; align-items: center; gap: var(--sp-4); }
+.now-icon { width: 56px; flex: none; }
+.now-icon svg, .h-icon svg, .w-icon svg { display: block; width: 100%; }
+.now-temp { font-size: var(--fs-temp); font-weight: var(--fw-heading); line-height: 1; letter-spacing: -0.02em; }
+.now-temp .unit { margin-left: 0.1em; font-size: 0.45em; font-weight: 400; color: var(--text-muted); }
+.now-label { margin-top: var(--sp-1); color: var(--text-muted); }
+.meta { display: flex; gap: var(--sp-6); margin-top: var(--sp-3); font-size: var(--fs-s); }
+.meta > div { display: flex; gap: var(--sp-2); }
+.meta dt { color: var(--text-muted); }
+.meta dd { font-weight: var(--fw-value); }
+
+/* ---------- 天気: 昼夜帯 ---------- */
+.sun { margin-top: var(--sp-6); }
+.sun-band { position: relative; height: 12px; border-radius: var(--radius); background: var(--night); }
+.sun-seg { position: absolute; top: 0; bottom: 0; }
+.sun-seg--twilight { background: var(--twilight); }
+.sun-seg--day { background: var(--sun); }
+.sun-now {
+  position: absolute; top: calc(-1 * var(--sp-1)); bottom: calc(-1 * var(--sp-1));
+  width: 2px; margin-left: -1px; border-radius: var(--round);
+  background: var(--text);
+}
+.sun-ticks { position: relative; height: 1.5em; margin-top: var(--sp-1); font-size: var(--fs-xs); color: var(--text-faint); }
+.sun-ticks span { position: absolute; transform: translateX(-50%); }
+.sun-ticks span:first-child { transform: none; }
+.sun-ticks span:last-child { transform: translateX(-100%); }
+.sun-caption { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); font-size: var(--fs-s); color: var(--text-muted); }
+.sun-caption b { font-weight: var(--fw-value); color: var(--text); }
+#sun-caption { color: var(--text-faint); }
+
+/* ---------- 天気: 24 時間 ---------- */
+/* 1px の隙間から背景の --line が見えて罫線になる（外枠と内側の線が同じ太さ・色になる） */
+.hourly {
+  display: grid;
+  grid-template-columns: 3.4em repeat(var(--n, 8), minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+.hourly > * { background: var(--bg); }
+.h-label {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--bg-alt);
+  font-size: var(--fs-xs); line-height: 1.3; color: var(--text-muted);
+}
+.h-cell {
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-1) var(--sp-2);
+}
+.h-time { font-size: var(--fs-s); color: var(--text-muted); }
+.h-icon { width: 28px; }
+.h-temp { font-weight: var(--fw-value); }
+.h-rain { min-height: 1.5em; font-size: var(--fs-xs); color: var(--rain); }
+.pop-seg { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); }
+.pop-val { text-align: center; font-size: var(--fs-l); font-weight: var(--fw-value); color: var(--text-muted); }
+.pop-val small { margin-left: 1px; font-size: var(--fs-xs); font-weight: 400; }
+.pop-seg.is-high .pop-val { color: var(--rain); }
+.pop-bar { height: 4px; overflow: hidden; border-radius: var(--round); background: var(--night); }
+.pop-bar i { display: block; height: 100%; border-radius: inherit; background: var(--rain); }
+
+/* ---------- 天気: 週間 ---------- */
+/* 角を丸めるため border-collapse は使わず、セルの上と左に線を引く */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: var(--fs-s); }
+.table th, .table td {
+  padding: var(--sp-1) var(--sp-3);
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  text-align: left; white-space: nowrap;
+}
+.table thead th { border-top: 0; background: var(--bg-alt); font-weight: var(--fw-value); color: var(--text-muted); }
+.table th:first-child, .table td:first-child { border-left: 0; }
+.table .num { text-align: right; }
+.week b { font-weight: var(--fw-value); }
+/* 最高 / 最低: 最高・「/」・最低を別の列にして、どれも右寄せのまま全行で揃える。
+   3 列の間には線を引かず、1 つの欄に見せる */
+.week .t-max, .week .t-sep, .week .t-min { width: 1%; }
+.week .t-max { padding-right: var(--sp-1); }
+.week .t-sep { padding: var(--sp-1) 0; border-left: 0; }
+.week .t-min { padding-left: var(--sp-1); border-left: 0; }
+/* 日付と曜日を同じセルの左右に分け、曜日を縦に揃える（列幅はいちばん長い日付に合わせて決まる） */
+.day { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+.dow { font-size: var(--fs-xs); color: var(--text-faint); }
+.week th:first-child, .week td:first-child { width: 1%; } /* 日付列は中身の幅まで詰める */
+.is-sun .dow { color: var(--holiday); }
+.is-sat .dow { color: var(--rain); }
+.w-cell { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.w-icon { width: 20px; flex: none; }
+
+/* ---------- 照明 ---------- */
+.room + .room { margin-top: var(--sp-8); }
+.room-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
+.room-head h3 { margin: 0; }
+
+.switch {
+  position: relative; flex: none;
+  width: 32px; height: 18px; border-radius: var(--round);
+  background: var(--line);
+  transition: background var(--dur) var(--ease);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text); box-shadow: var(--shadow);
+  transition: transform var(--dur) var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(14px); background: #fff; }
+
+/* シーンと白/カラー切り替えは同じボタンの形 */
+.scenes { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.scene, .segmented button {
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.scene:hover, .segmented button:hover { background: var(--bg-hover); color: var(--text); }
+.scene[aria-pressed="true"], .segmented button[aria-selected="true"] {
+  border-color: var(--accent); background: var(--accent-tint); color: var(--text);
+}
+.segmented { display: flex; gap: var(--sp-2); }
+.scene { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); padding-bottom: var(--sp-2); }
+.scene-bar { display: flex; gap: 2px; height: 4px; }
+.scene-bar i { flex: 1; border-radius: var(--round); background: var(--night); }
+
+.light-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-3); }
+.light-card { padding: var(--sp-3) var(--sp-4); }
+.light-head { display: flex; align-items: center; gap: var(--sp-3); }
+.light-swatch {
+  width: 12px; height: 12px; flex: none; border-radius: 50%;
+  background: var(--line);
+  transition: background var(--dur) var(--ease);
+}
+.light-card.is-on .light-swatch { background: var(--lamp); box-shadow: 0 0 8px var(--lamp); }
+.light-title { flex: 1; min-width: 0; }
+.light-name { font-weight: var(--fw-heading); line-height: 1.3; }
+.light-caps { font-size: var(--fs-xs); color: var(--text-faint); }
+.light-ctls { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-3); }
+.light-card:not(.is-on) .light-ctls { opacity: 0.5; }
+.light-card[data-mode="white"] .ctl--color,
+.light-card[data-mode="color"] .ctl--white { display: none; }
+
+.ctl { display: grid; grid-template-columns: 3.5em 1fr 3.5em; align-items: center; gap: var(--sp-2); font-size: var(--fs-s); }
+.ctl-label { color: var(--text-muted); }
+.ctl-value { text-align: right; font-weight: var(--fw-value); }
+
+.slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px; border-radius: var(--round);
+  background: var(--track, var(--line));
+  outline: none; cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: var(--shadow);
+}
+.slider::-moz-range-thumb {
+  width: 16px; height: 16px; border: 0; border-radius: 50%;
+  background: #fff; box-shadow: var(--shadow);
+}
+.slider:focus-visible { box-shadow: 0 0 0 3px var(--accent-tint); }
+.slider--brightness { --track: linear-gradient(90deg, var(--night), var(--lamp)); }
+.slider--kelvin { --track: linear-gradient(90deg, #ff8b27, #ffc58f, #ffeedd, #f3f2ff, #cbdcff); }
+.slider--hue { --track: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.slider--sat { --track: linear-gradient(90deg, #fff, hsl(var(--hue) 100% 50%)); }
+
+/* ---------- 狭い画面 ---------- */
+@media (max-width: 960px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-12); padding: var(--sp-8) var(--sp-6); }
+}
+@media (max-width: 480px) {
+  .page { gap: var(--sp-8); padding: calc(var(--sp-6) + env(safe-area-inset-top)) var(--sp-4) var(--sp-8); }
+  .table th, .table td { padding: var(--sp-1) var(--sp-2); }
+  .hourly { grid-template-columns: 2.4em repeat(var(--n, 8), minmax(0, 1fr)); }
+  .h-icon { width: 22px; }
+  .pop-seg { padding: var(--sp-2) var(--sp-1); }
+  .now-icon { width: 48px; }
+}

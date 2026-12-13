@@ -1,0 +1,87 @@
+/*
+ * 見た目の決まり。色・文字・余白・角丸はここの変数だけを使う（style.css に数値を直接書かない）。
+ * 配色は jjjsmz/obsidian-snippets のダーク（bg1-3 / tx1-3 / ui1-3）に合わせてある。
+ */
+:root {
+  color-scheme: dark;
+
+  /* ---- 面 ---- */
+  --bg: #2f3437;        /* ページ */
+  --bg-alt: #373c3f;    /* 見出し行・ラベル列など一段下げる面 */
+  --bg-hover: #454a4d;
+
+  /* ---- 線（罫線・枠はすべてこの 1 色） ---- */
+  --line: #585d5f;
+
+  /* ---- 文字は 3 段階 ---- */
+  --text: #d8d8d8;      /* 値・見出し */
+  --text-muted: #909295;/* ラベル */
+  --text-faint: #787d80;/* 補足・目盛り */
+
+  /* ---- 色（意味ごとに 1 色） ---- */
+  --accent: #6c99bb;    /* 操作中・選択中（スイッチ、シーン） */
+  --accent-tint: color-mix(in srgb, var(--accent) 18%, transparent);
+  --rain: #6c99bb;      /* 雨・土曜 */
+  --sun: #e5b567;       /* 昼 */
+  --twilight: #a3683f;  /* 薄明 */
+  --night: #3a3f42;     /* 夜 */
+  --holiday: #d04255;   /* 日曜 */
+  --code: #eb5757;
+  --code-bg: rgba(135 131 120 / 0.15);
+
+  /* ---- 文字サイズ（5 段階 + 大きな数字 2 つ） ---- */
+  --fs-xs: 12px;        /* 目盛り・補足 */
+  --fs-s: 13px;         /* ラベル・表 */
+  --fs-m: 15px;         /* 本文・値 */
+  --fs-l: 17px;         /* 小見出し */
+  --fs-xl: 22px;        /* 見出し */
+  --fs-temp: 48px;      /* 現在の気温 */
+  --fs-clock: clamp(96px, 15vw, 200px);
+  --fs-date: 24px;      /* 時計の下の日付 */
+
+  /* 太さは 3 段階: 本文 400 / 値 500 / 見出し 600。時計だけ 700 */
+  --fw-value: 500;
+  --fw-heading: 600;
+  --fw-clock: 700;
+
+  /* ---- 余白（4px 刻み） ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ---- 角丸は 2 種類: 枠と、丸いもの ---- */
+  --radius: 6px;
+  --round: 999px;
+
+  /* ---- その他 ---- */
+  --page-width: 72rem;
+  --line-height: 1.5;
+  --shadow: 0 1px 2px rgba(0 0 0 / 0.3);
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dur: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* スマホでは文字と余白をひと回り小さく */
+@media (max-width: 480px) {
+  :root {
+    --fs-xs: 11px;
+    --fs-s: 12px;
+    --fs-m: 14px;
+    --fs-l: 16px;
+    --fs-xl: 20px;
+    --fs-temp: 40px;
+    --fs-clock: 28vw;   /* 画面幅いっぱい近くまで（秒がはみ出さない大きさ） */
+    --fs-date: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

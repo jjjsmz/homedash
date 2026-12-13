@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="homedash">
+  <title>homedash</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme.css">
+</head>
+
+<body>
+  <main class="page">
+    <section class="clock" aria-label="時計">
+      <div class="clock-time"><span id="hm">--:--</span><span id="sec" class="clock-sec">--</span></div>
+      <div class="clock-date" id="date"></div>
+    </section>
+
+    <div class="col">
+      <section class="weather" aria-label="天気">
+        <h2>天気 <span class="h-aside" id="w-loc"></span></h2>
+        <div class="now">
+          <div class="now-icon" id="w-icon"></div>
+          <div class="now-main">
+            <div class="now-temp"><span id="w-temp">--</span><span class="unit">℃</span></div>
+            <div class="now-label" id="w-label">読み込み中…</div>
+          </div>
+        </div>
+        <dl class="meta">
+          <div>
+            <dt>湿度</dt>
+            <dd id="w-hum">--</dd>
+          </div>
+          <div>
+            <dt>風</dt>
+            <dd id="w-wind">--</dd>
+          </div>
+        </dl>
+
+        <div class="sun" id="sun" hidden>
+          <div class="sun-band">
+            <div class="sun-seg sun-seg--twilight" id="sun-dawn"></div>
+            <div class="sun-seg sun-seg--day" id="sun-day"></div>
+            <div class="sun-seg sun-seg--twilight" id="sun-dusk"></div>
+            <div class="sun-now" id="sun-now"></div>
+          </div>
+          <div class="sun-ticks"><span style="left:0">0</span><span style="left:25%">6</span><span
+              style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
+          <div class="sun-caption">
+            <span>出 <b id="sunrise">--:--</b></span>
+            <span>入 <b id="sunset">--:--</b></span>
+            <span id="sun-caption"></span>
+          </div>
+        </div>
+
+        <h3>24 時間</h3>
+        <div class="hourly" id="hourly"></div>
+
+        <h3>週間</h3>
+        <table class="table week">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>天気</th>
+              <th class="num" colspan="3">最高 / 最低</th>
+              <th class="num">降水</th>
+
+            </tr>
+          </thead>
+          <tbody id="week"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="lights" aria-label="照明">
+        <h2>照明 <code class="badge" id="hue-mode" hidden>DEMO</code></h2>
+        <div id="rooms"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>
